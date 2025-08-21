@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Status</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #0f0; /* 黑客绿 */
+            font-family: 'Courier New', monospace;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* 黑客风格头像 */
+        .hacker-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #0f0, #000);
+            border: 2px solid #0f0;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 15px #0f0;
+            margin-bottom: 30px;
+        }
+        
+        .hacker-avatar::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M35,30a5,5 0 1,1 0,10a5,5 0 1,1 0,-10zM65,30a5,5 0 1,1 0,10a5,5 0 1,1 0,-10z' fill='%230f0'/%3E%3Cpath d='M40,65h20l-5,10h-10z' fill='%230f0'/%3E%3C/svg%3E") center no-repeat;
+            filter: brightness(1.2);
+        }
+        
+        /* 文字样式 */
+        .status-text {
+            font-size: 18px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            text-shadow: 0 0 5px #0f0;
+            text-align: center;
+            padding: 0 20px;
+        }
+        
+        .cipher-text {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .cipher-text span {
+            padding: 10px 15px;
+            border: 1px solid #0f0;
+            border-radius: 3px;
+            background-color: rgba(0, 255, 0, 0.05);
+            box-shadow: 0 0 5px #0f0;
+        }
+        
+        /* 终端闪烁光标效果 */
+        .blinking-cursor {
+            animation: blink 1s steps(2, start) infinite;
+        }
+        
+        @keyframes blink {
+            to { visibility: hidden; }
+        }
+        
+        /* 黑客风格背景效果 */
+        .matrix-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="matrix-bg" id="matrixBg"></div>
+    
+    <div class="hacker-avatar"></div>
+    
+    <div class="status-text">Wu Boxue is now under control<span class="blinking-cursor">_</span></div>
+    
+    <div class="cipher-text">
+        <span>Caesar Cipher</span>
+        <span>Combined</span>
+    </div>
+
+    <script>
+        // 简单的矩阵数字雨背景效果
+        const matrixBg = document.getElementById('matrixBg');
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        matrixBg.appendChild(canvas);
+        
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        const chars = "01";
+        const fontSize = 14;
+        const columns = canvas.width / fontSize;
+        const drops = [];
+        
+        for(let i = 0; i < columns; i++) {
+            drops[i] = 1;
+        }
+        
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.fillStyle = '#0f0';
+            ctx.font = `${fontSize}px monospace`;
+            
+            for(let i = 0; i < drops.length; i++) {
+                const text = chars[Math.floor(Math.random() * chars.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                
+                if(drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                
+                drops[i]++;
+            }
+        }
+        
+        setInterval(drawMatrix, 33);
+        
+        // 调整canvas大小
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
